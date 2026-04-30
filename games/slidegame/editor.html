@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>slidegame (editor)</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background-color: black; height: 100vh; overflow: hidden; margin: 0;">
+    <div class="cursorTooltip" style="display: none; position: absolute; z-index: 1110000"></div>
+    <div class="cursorIcon" style="display: none; position: absolute; z-index: 1110000"></div>
+    <div class="cursor" style="position: absolute; z-index: 1110000; background-image: url(img/cursor/cursorC.png)"></div>
+    <div class="cursor cursorGhost" style="position: absolute; z-index: 1110000; background-image: url(img/cursor/cursorC.png);"></div>
+
+    <div style="width: 1024px; height: 1024px; position: absolute; left: calc(50% - 512px); top: calc(50% - 512px); outline: red 4px solid; z-index: 1110000;">
+        <div style="width: 512px; height: 512px; position: absolute; left: calc(50% - 256px); top: calc(50% - 256px); outline: red 4px solid;"></div>
+        <div class="UILeft" style="width: 960px; height: 960px; position: absolute; z-index: 1100000; padding: 32px; pointer-events: none;"></div>
+        <div class="endUI" style="position: absolute; width: 1024px; height: 1024px; z-index: 1100000; background-color: #000000aa; display: none; flex-wrap: wrap;"></div>
+    </div>
+
+    <div class="game" style="width: 512px; height: 512px; position: absolute; left: calc(50% - 256px); top: calc(50% - 256px); outline: red 4px solid;">
+        <div class="world" style="position: absolute; z-index: 0;"></div>
+        <div class="hitbox" style="position: absolute; width: 32px; height: 32px; left: 240px; top: 240px; background-image: url(img/shadow.png); mix-blend-mode: exclusion; z-index: 1110000;"></div>
+        <div class="debug" style="z-index: 1110000; position: absolute; outline: red 4px solid; width: 512px; height: 512px; user-select: none; border-radius: 100%;"></div>
+        <div class="timer" style="position: absolute; width: 512px; z-index: 1110000;"></div>
+        <div class="levels" style="position: absolute; width: 0px; height: 0px; z-index: 1100000; background-color: #000000aa; display: none; flex-wrap: wrap; overflow: hidden;"></div>
+    </div>
+
+    <div class="bgParalax0" style="position: absolute; width: 1024px; height: 1024px; z-index: -100; left: calc(50% - 512px); top: calc(50% - 512px); filter: blur(1px);"></div>
+    <div class="bgParalax1" style="position: absolute; width: 1024px; height: 1024px; z-index: -101; left: calc(50% - 512px); top: calc(50% - 512px); filter: blur(2px);"></div>
+    <div class="bgParalax2" style="position: absolute; width: 1024px; height: 1024px; z-index: -102; left: calc(50% - 512px); top: calc(50% - 512px); filter: blur(3px);"></div>
+    <div class="bgParalax3" style="position: absolute; width: 1024px; height: 1024px; z-index: -103; left: calc(50% - 512px); top: calc(50% - 512px); filter: blur(4px);"></div>
+
+    <div class="screen" style="width: 100vw; height: 100vh; z-index: 1110000;">
+        <div style="position: absolute; top: 4px; left: 4px; width: 226px; height: calc(100vh - 16px); padding: 4px; border-radius: 4px; background-color: #ffffffaa; outline: 2px solid black; z-index: 1110000;">
+            <div>EDITOR TOOLS</div>
+            <details class="roundUI">
+                <summary>Save/Load</summary>
+                <button onclick="exportLevelData()">Export World</button><br>
+                <button onclick="importLevelData()">Import World</button><br>
+                <button onclick="world = [{'size':[256, 256],'pos':[128, 128],'grip':0.8,'friction':2.5,'img':'concrete','name':'Concrete Tiles'}]; loadWorld(); loadEditorObjects()">New World</button>
+            </details>
+            <button onclick="buildEditorObjects(); loadWorld()">Build & Reload World</button><br>
+            <button onclick="loadEditorObjects()">Refresh Editor Objects</button><br>
+            <button onclick="resetPlayer()"><u>R</u>eset Player</button><br>
+            <details class="roundUI">
+                <summary>Create Materials</summary>
+                <button onclick="addEditorObject('anti_large_concrete_tiles'); buildEditorObjects(); loadWorld()">Anti</button><button onclick="addEditorObject('large_concrete_tiles'); buildEditorObjects(); loadWorld()">64x Concrete Tiles</button><br>
+                <button onclick="addEditorObject('anti_concrete_tiles'); buildEditorObjects(); loadWorld()">Anti</button><button onclick="addEditorObject('concrete_tiles'); buildEditorObjects(); loadWorld()">32x Concrete Tiles</button><br>
+                <button onclick="addEditorObject('anti_large_ice'); buildEditorObjects(); loadWorld()">Anti</button><button onclick="addEditorObject('large_ice'); buildEditorObjects(); loadWorld()">256x Ice</button><br>
+                <button onclick="addEditorObject('anti_ice'); buildEditorObjects(); loadWorld()">Anti</button><button onclick="addEditorObject('ice'); buildEditorObjects(); loadWorld()">128x Ice</button><br>
+                <button onclick="addEditorObject('anti_small_ice'); buildEditorObjects(); loadWorld()">Anti</button><button onclick="addEditorObject('small_ice'); buildEditorObjects(); loadWorld()">64x Ice</button><br>
+                <button onclick="addEditorObject('anti_smooth_ice'); buildEditorObjects(); loadWorld()">Anti</button><button onclick="addEditorObject('smooth_ice'); buildEditorObjects(); loadWorld()">256x Smooth Ice</button><br>
+                <button onclick="addEditorObject('anti_finishLine'); buildEditorObjects(); loadWorld()" disabled>Anti</button><button onclick="addEditorObject('finishLine'); buildEditorObjects(); loadWorld()">Finish Line</button><br>
+                <button onclick="addEditorObject('anti_goop'); buildEditorObjects(); loadWorld()">Anti</button><button onclick="addEditorObject('goop'); buildEditorObjects(); loadWorld()">Goop</button><br>
+                <button onclick="addEditorObject('anti_accelerant'); buildEditorObjects(); loadWorld()">Anti</button><button onclick="addEditorObject('accelerant'); buildEditorObjects(); loadWorld()">256x Accelerant</button><br>
+            </details>
+            <details class="roundUI">
+                <summary>Properties Info</summary>
+                <details>
+                    <summary>Grip</summary>
+                    <p>Grip determines how fast you will move when grabbing a material.</p>
+                    <p>Higher grip means you will get more velocity.</p>
+                    <p>The grip speed equation is roughly:</p>
+                    <h3>speed = distance * grip</h3>
+                    <br>
+                </details>
+                <details>
+                    <summary>Friction</summary>
+                    <p>Friction determines how slippery a material is.</p>
+                    <p>Higher friction means you will slow down faster.</p>
+                    <p>The friction slowing equation is roughly:</p>
+                    <h3>speed = speed - speed * friction * d</h3>
+                    <h4>d is 1 over the span of 1 second</h4>
+                    <br>
+                </details>
+                <details>
+                    <summary>Texture</summary>
+                    <p>Any game texture can be used.</p>
+                    <details>
+                        <summary>All Textures</summary>
+                        <p>ice</p>
+                        <p>concrete</p>
+                        <p>wall</p>
+                        <p>goop</p>
+                        <p>slime</p>
+                        <p>finishLine</p>
+                        <p>finnishLine</p>
+                    </details>
+                    <br>
+                </details>
+                <details>
+                    <summary>Z</summary>
+                    <p>Can be used to reorder objects.</p>
+                    <p>Lower Z means lower object, higher Z means higher object.</p>
+                    <p>Please do not go above Z 999,999.</p>
+                    <br>
+                </details>
+                <details>
+                    <summary>Type</summary>
+                    <p>Give an object special properties.</p>
+                    <details>
+                        <summary>Types</summary>
+                        <h3>wall</h3>
+                        <p>The player will bounce off this object.</p>
+                        <br>
+                        <h3>finish</h3>
+                        <p>The timer will stop and the level will complete on contact with any object with this tag.</p>
+                    </details>
+                </details>
+            </details>
+        </div>
+        <div onclick="buildEditorObjects(); loadWorld()" style="position: absolute; top: 4px; right: 4px; width: 226px; height: calc(100vh - 16px); padding: 4px; border-radius: 4px; background-color: #ffffffaa; outline: 2px solid black; overflow-y: scroll; z-index: 1110000;">
+            <div style="margin-bottom: 4px;">OBJECTS</div>
+            <div class="objectList"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/gh/PsychoGoldfishNG/NewgroundsIO-JS@8c72515/dist/NewgroundsIO.min.js"></script>
+    
+    <script src="data/world.js"></script>
+
+    <script src="lib/audio.js"></script>
+    <script src="lib/KBnM.js"></script>
+    <script src="lib/text.js"></script>
+
+    <script src="nginit.js"></script>
+    <script src="script.js"></script>
+    <script src="editor.js"></script>
+    <script src="init.js"></script>
+</body>
+</html>
