@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Baiter</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background-color: black; overflow: hidden;">
+    <div class="cursorHealthBarContainer" style="position: absolute; width: 32px; height: 8px; background-color: black; z-index: 1110000; display: none;">
+        <div class="cursorHealthBar" style="margin: 1px; width: 30px; height: 6px; background-color: white;"></div>
+    </div>
+    <div class="cursorTooltip" style="display: none; position: absolute; z-index: 1111111"></div>
+    <div class="cursorIcon" style="display: none; position: absolute; z-index: 1111111"></div>
+    <div class="cursor" style="position: absolute; z-index: 1111111; background-image: url(img/cursor/16cursorC.png)"></div>
+    <div class="cursor cursorGhost" style="position: absolute; z-index: 1111111; background-image: url(img/cursor/16cursorC.png); left: -8px; transition: opacity 0.1s ease;"></div>
+
+    <div class="gameWindow" style="width: 1024px; height: 512px; position: absolute; left: calc(50vw - 512px); top: calc(50vh - 256px); background-image: url(img/sky.png); overflow: hidden;">
+        <div class="player" style="width: 10px; height: 12px; background-image: url(img/player/idle.png); position: absolute; left: 507px; top: 372px; z-index: 1000;"></div>
+        <div class="endingBoat" style="position: absolute; left: 479.792px; top: 468px; width: 52px; height: 22px; z-index: 2000; background-image: url('img/boat.png'); display: none;"></div>
+        <div class="textBubble" style="width: max-content; top: 342px; left: 506px; position: absolute; z-index: 100000; outline: 1px solid black;">
+            <div class="textBubbleText" style="background-color: white; width: max-content; height: max-content; padding: 2px;"></div>
+            <div style="position: absolute; width: 8px; height: 8px; background-image: url(img/playerBubbleSpeech.png); left: 3px; bottom: -8px;"></div>
+        </div>
+        <div class="heldFish" style="position: absolute; z-index: 1000;"></div>
+        <div class="gameWorld" style="position: absolute;"></div>
+        <div class="gameWorldParticles" style="position: absolute;"></div>
+        <div class="gameWorldBirds" style="position: absolute;"></div>
+        <div class="debugInfo" style="position: absolute; width: 1024px; height: 256px; z-index: 100000; top: 256px; display: none;"></div>
+        <div style="position: absolute; width: 1024px; height: 256px; background-color: black; z-index: 99999;"></div>
+        <div class="dialogueWindow" style="position: absolute; width: 1024px; height: 256px; z-index: 100001; top: -256px;"></div>
+        <div class="shopWindow" style="position: absolute; width: 1024px; height: 256px; z-index: 100000;">
+            <div class="shopDoorContainer" style="position: absolute; width: 256px; height: 256px; left: 128px; background-image: url(img/shop/door.png);">
+                <div style="width: 128px; height: 32px; position: absolute; left: 64px; top: 112px; overflow: hidden;">
+                    <div class="shopEyes" style="width: 128px; height: 64px; position: absolute;">
+                        <div class="leftEye" style="width: 64px; height: 64px; position: absolute; background-image: url(img/shop/eyes.png);"></div>
+                        <div class="rightEye" style="width: 64px; height: 64px; position: absolute; left: 64px; background-image: url(img/shop/eyes.png);"></div>
+                    </div>
+                    <div class="shopDoor" style="width: 128px; height: 32px; position: absolute; left: 0px; background-image: url(img/shop/doorDoor.png); transition: left 0.25s ease-in;"></div>
+                </div>
+                <div class="shopTextBubble" style="width: max-content; top: 172px; left: 32px; position: absolute; z-index: 100001;">
+                    <div style="display: flex; width: 100%;">
+                        <div style="width: 16px; height: 16px; background-image: url(img/shop/bubbleCorner.png);"></div>
+                        <div style="width: 100%; background-color: white;"></div>
+                        <div style="width: 16px; height: 16px; background-image: url(img/shop/bubbleCorner.png); transform: scaleX(-1);"></div>
+                    </div>
+                    <div class="shopText" style="background-color: white; width: max-content; height: max-content; padding-left: 16px; padding-right: 16px;"></div>
+                    <div style="display: flex;">
+                        <div style="width: 16px; height: 16px; background-image: url(img/shop/bubbleCorner.png); transform: scaleY(-1);"></div>
+                        <div style="width: 100%; background-color: white;"></div>
+                        <div style="width: 16px; height: 16px; background-image: url(img/shop/bubbleCorner.png); transform: scale(-1);"></div>
+                    </div>
+                    <div style="position: absolute; width: 16px; height: 16px; background-image: url(img/shop/bubbleSpeech.png); left: 24px; top: -16px;"></div>
+                </div>
+            </div>
+            <div class="money" style="position: absolute; width: 1024px; z-index: 100000; top: 208px;"></div>
+        </div>
+
+        <div class="credits" style="width: 1024px; position: absolute; top: 512px;"></div>
+
+        <div class="UILoad" style="position: absolute; width: 1024px; height: 512px; z-index: 1120000;  background-color: #000000;">
+            <div class="loadingDisp" style="width: 1024px; display: flex; flex-wrap: wrap;"></div>
+        </div>
+
+        <div class="blocker" style="width: 1024px; height: 512px; background-color: black; z-index: 1110000; position: absolute; left: 0px; text-align: center;" onclick="if (mobile && window.location != window.parent.location){window.open(window.location.href, '_blank').focus(); location.reload()}else if (mobile){mobileStopTouch(); if (mobile && player.radio.enabled){activeMusic.play()}} else {startTheMusic()}; this.remove()"></div>
+    </div>
+
+    <div style="width: 100vw; height: 100vh; position: absolute; pointer-events: none;">
+        <div class="touchButtL" style="width: 64px; height: 64px; position: absolute; left: 16px; bottom: 96px; background-image: url(img/touchButtL.png); border-radius: 32px; display: none; z-index: 1111111; pointer-events: all;"></div>
+        <div class="touchButtR" style="width: 64px; height: 64px; position: absolute; left: 96px; bottom: 96px; background-image: url(img/touchButtR.png); border-radius: 32px; display: none; z-index: 1111111; pointer-events: all;"></div>
+        <div class="touchButtU" style="width: 64px; height: 64px; position: absolute; left: 16px; bottom: 176px; background-image: url(img/touchButtU.png); border-radius: 32px; display: none; z-index: 1111111; pointer-events: all;"></div>
+        <div class="touchButtD" style="width: 64px; height: 64px; position: absolute; left: 96px; bottom: 176px; background-image: url(img/touchButtD.png); border-radius: 32px; display: none; z-index: 1111111; pointer-events: all;"></div>
+        <div class="touchButtZ" style="width: 64px; height: 64px; position: absolute; right: 16px; bottom: 96px; background-image: url(img/touchButtZ.png); border-radius: 32px; display: none; z-index: 1111111; pointer-events: all;"></div>
+        <div class="touchButtX" style="width: 64px; height: 64px; position: absolute; right: 96px; bottom: 96px; background-image: url(img/touchButtX.png); border-radius: 32px; display: none; z-index: 1111111; pointer-events: all;"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/gh/PsychoGoldfishNG/NewgroundsIO-JS@8c72515/dist/NewgroundsIO.min.js"></script>
+
+    <script src="data/collision.js"></script>
+    <script src="data/props.js"></script>
+    <script src="data/textures.js"></script>
+    <script src="data/credits.js"></script>
+
+    <script src="lib/utils.js"></script>
+    <script src="lib/audio.js"></script>
+    <script src="lib/KBnM.js"></script>
+    <script src="lib/text.js"></script>
+    <script src="lib/bgm.js"></script>
+    <script src="lib/shop.js"></script>
+
+    <script src="lib/load.js"></script>
+
+    <script src="script.js"></script>
+    <script src="nginit.js"></script>
+
+    <script>
+        document.querySelector(".blocker").innerHTML += renderStrings(["", "", "", "", "", "MASTER BAITER", "", "Click to play!"], "default2x", "centre")
+        document.querySelector(".blocker").innerHTML += renderStrings(["", "Arrow keys to move", "", "Z or Space to interact", "", "X or Shift to run", ""], "default", "centre")
+        document.querySelector(".blocker").innerHTML += renderStrings(["", "v1.1.2"], "small", "centre")
+    </script>
+</body>
+</html>

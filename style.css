@@ -7,3 +7,19 @@ body {
 a {
     text-decoration: none;
 }
+
+.post_base {
+    width: 800px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+
+    background-color: #d3d3d3;
+    background-color: #888888;
+}
+
+.img_link_button {
+    width: 128px;
+    height: 128px;
+    margin: 4px;
+}

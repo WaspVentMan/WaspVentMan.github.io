@@ -1,28 +1,176 @@
 let spashes = [
-                "The website I update once every 4 years!",
-                "The home to games of questionable quality!",
-                "The home to a game about climbing based off a game about climbing!",
-                "The home to a game about a maze with a <s>shitty</s> funny ending!",
-                "The home to a confusing game about getting to 100!",
-                "The home to a game about pressing a button a few hundred times!",
-                "The home to a fishing game that wasn't very good and will never be rereleased on it's own because of how not good it was!",
-                "The home to a game that was very good but got so spaghetti inside that I abandoned it!",
-                "The home to a digital graveyard!",
-                "The home to a gambling game!"
-            ]
-            document.querySelector(".spashText").innerHTML = spashes[Math.floor(Math.random()*spashes.length)]
+    "The website I update once every 4 years!",
+    "The home to games of questionable quality!",
+    "The home to a game about climbing based off a game about climbing!",
+    "The home to a game about a maze with a <s>shitty</s> funny ending!",
+    "The home to a confusing game about getting to 100!",
+    "The home to a game about pressing a button a few hundred times!",
+    "The home to a fishing game that wasn't very good and will never be re-released on it's own because of how not good it was!",
+    "The home to a game that was very good but got so spaghetti inside that I abandoned it!",
+    "The home to a digital graveyard!",
+    "The home to a gambling game!",
+    "The home to a sliding game!",
+    "The home to a fishing game with a funny name!"
+]
 
-            let d = new Date()
-            if (d.getMonth() + 1 == 8 && d.getDate() == 9){
-                document.querySelector(".spashText").innerHTML = "Happy birthday to me!"
+let posts = [
+    {
+        "body": `<br>${renderString("WASPVENTMAN.CO.UK", "default2x")}
+            <h3 class="spashText"></h3>
+            <div style="display: flex; width: max-content; margin: auto;">
+                <a href="games/">${renderString("Games", "default")}</a>
+                ${renderString(" - ")}
+                <a href="art/">${renderString("Art", "default")}</a>
+            </div>`,
+        "links": [],
+        "image": ""
+    },
+    {
+        "body": `
+        <h3>${renderString("Blog Thing 1", "default2x")}</h3>
+        ${wrapRenderString("I partially rewrote my website.", 96)}<br>
+        ${wrapRenderString("Long story short, I can now just add a little post thing to the data to easily add a new segment to this site.", 96)}<br>
+        <img src="img/blog/1/source.PNG"><br><br>
+        ${wrapRenderString("Maybe I'll randomly log my thoughts here from time to time, who knows?", 96)}<br>
+        ${wrapRenderString("I don't really like social media, so maybe just keeping to myself here will be nice.", 96)}<br>
+        ${wrapRenderString("I also ported MASTER BAITER to itch and here, so there are more places to play it.", 96)}`,
+        "links": [],
+        "image": ""
+    },
+    {
+        "body": "",
+        "links": [
+            "https://github.com/WaspVentMan/master-baiter",
+            "https://www.newgrounds.com/portal/view/1045106",
+            "https://waspventman.itch.io/masterbaiter",
+            "https://waspventman.co.uk/games/masterBaiter/"
+        ],
+        "image": "img/promo/masterBaiter.png"
+    },
+    {
+        "body": "",
+        "links": [
+            "https://www.newgrounds.com/portal/view/1041619"
+        ],
+        "image": "img/promo/slidegame.png"
+    },
+    {
+        "body": "",
+        "links": [
+            "https://github.com/WaspVentMan/The-Abandonware-Collection",
+            "https://www.newgrounds.com/portal/view/990295",
+            "https://waspventman.itch.io/the-abandonware-collection"
+        ],
+        "image": "img/promo/abandonware/logo.png"
+    },
+    {
+        "body": "",
+        "links": [
+            "https://github.com/WaspVentMan/obfuscation-100",
+            "https://www.newgrounds.com/portal/view/942654",
+            "https://waspventman.itch.io/obfuscation-100",
+            "https://waspventman.co.uk/games/obfuscation-100+/"
+        ],
+        "image": "img/promo/o100/o100.png"
+    },
+    {
+        "body": "",
+        "links": [
+            "https://github.com/WaspVentMan/understand-the-maze",
+            "https://www.newgrounds.com/portal/view/984760",
+            "https://waspventman.itch.io/understand-the-maze"
+        ],
+        "image": "img/promo/maze/logoWide.png"
+    },
+    {
+        "body": "",
+        "links": [
+            "https://github.com/WaspVentMan/Peaks-87",
+            "https://www.newgrounds.com/portal/view/963644",
+            "https://waspventman.itch.io/peaks-87"
+        ],
+        "image": "img/promo/peaks87/logo.png"
+    },
+    {
+        "body": "",
+        "links": [
+            "https://github.com/WaspVentMan/World-Dom-bee-nation",
+            "https://www.newgrounds.com/portal/view/968838"
+        ],
+        "image": "img/promo/worldD-B-N/logo.png"
+    },
+    {
+        "body": "",
+        "links": [
+            "https://github.com/WaspVentMan/button",
+            "https://www.newgrounds.com/portal/view/966787",
+            "https://waspventman.itch.io/button"
+        ],
+        "image": "img/promo/button/logo.png"
+    },
+    {
+        "body": `${renderStrings(["","Links to other places I might be!",""], "default2x")}`,
+        "links": [
+            "https://bsky.app/profile/waspventman.co.uk",
+            "https://discord.gg/8gzjP5bZ9R",
+            "https://github.com/WaspVentMan",
+            "https://waspventman.newgrounds.com",
+            "https://waspventman.itch.io/"
+        ],
+        "image": ""
+    }
+]
+
+function renderPosts(){
+    for (let x = 0; x < posts.length; x++){
+        let post = document.createElement("div")
+        post.className = "post_base"
+
+        if (posts[x].image == ""){
+            post.style.backgroundColor = (x%2==0?"#cdd3d8":"#83888d")
+
+            post.innerHTML += `<div>${posts[x].body}</div>`
+        } else {
+            post.style.backgroundImage = `url(${posts[x].image})`
+
+            post.innerHTML += `<div style="height: 500px;">${posts[x].body}</div>`
+        }
+
+        let links = ""
+        for (let y = 0; y < posts[x].links.length; y++){
+            let vendor = "misc"
+
+            if (posts[x].links[y].startsWith("https://waspventman.co.uk/")){
+                vendor = "WVM"
+            } else if (posts[x].links[y].startsWith("https://github.com/")){
+                vendor = "GH"
+            } else if (posts[x].links[y].startsWith("https://www.newgrounds.com/")){
+                vendor = "NG"
+            } else if (posts[x].links[y].startsWith("https://waspventman.newgrounds.com")){
+                vendor = "NG"
+            } else if (posts[x].links[y].startsWith("https://waspventman.itch.io/")){
+                vendor = "ITCH"
+            } else if (posts[x].links[y].startsWith("https://store.steampowered.com/")){
+                vendor = "ST"
+            } else if (posts[x].links[y].startsWith("https://bsky.app/")){
+                vendor = "BSKY"
+            } else if (posts[x].links[y].startsWith("https://discord.gg/")){
+                vendor = "DC"
             }
 
-setInterval (()=>{
-    let scrollTop = document.querySelector(".peaks87container").getBoundingClientRect().bottom
+            links += `<a class="img_link_button" href="${posts[x].links[y]}" style="background-image: url(img/${vendor}_logo.png)"></a>`
+        }
 
-    document.querySelector(".peaks87towerRender").style.bottom = (((scrollTop/8) - 256)%1024)-1024 + "px"
-    document.querySelector(".peaks87logo").style.bottom = ((scrollTop/4)) + "px"
-    for (let x = 0; x < 14; x++){
-        document.querySelector(".peaks87paralax"+x).style.bottom = (((scrollTop-512)/(32/(x+1)))-256)+192+[0, 30][(x==13)+0] + "px"
+        post.innerHTML += `<div style="display: flex; margin: auto; width: max-content;">${links}</div><br>`
+        document.querySelector(".posts").appendChild(post)
     }
-}, 1000/60)
+}
+
+renderPosts()
+
+document.querySelector(".spashText").innerHTML = wrapRenderString(spashes[Math.floor(Math.random()*spashes.length)], 96)
+
+let d = new Date()
+if (d.getMonth() + 1 == 8 && d.getDate() == 9){
+    document.querySelector(".spashText").innerHTML = renderString("Happy birthday to me!")
+}
