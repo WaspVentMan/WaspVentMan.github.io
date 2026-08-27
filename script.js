@@ -1,8 +1,9 @@
 let spashes = [
     "The website I update once every 4 years!",
+    "Arrow keys, Z and X to control the funny little guy below this text!",
     "The home to games of questionable quality!",
     "The home to a game about climbing based off a game about climbing!",
-    "The home to a game about a maze with a <s>shitty</s> funny ending!",
+    "The home to a game about a maze with a funny ending!",
     "The home to a confusing game about getting to 100!",
     "The home to a game about pressing a button a few hundred times!",
     "The home to a fishing game that wasn't very good and will never be re-released on it's own because of how not good it was!",
@@ -27,7 +28,24 @@ let posts = [
     },
     {
         "body": `
-        <h3>${renderString("Blog Thing 1", "default2x")}</h3>
+        <h3>${renderString("Blog Update Thing 27/08/2026", "default2x")}</h3>
+        ${wrapRenderString("I decided to add more to my site, it's not at all useful, but it looks cool.", 96)}<br>
+        ${wrapRenderString("You can now play in the title bar bit with stripped down versions of:", 96)}<br>
+        ${wrapRenderString("The Victim from Button (They can jump)", 96)}<br>
+        <div style="margin: auto; width: max-content;"><img src="img/players/button/sheet1.png"></div><br>
+        ${wrapRenderString("Finch R. Mann from Master Baiter (They can run)", 96)}<br>
+        <div style="margin: auto; width: max-content;"><img src="img/players/masterBaiter/idle.png"></div><br>
+        ${wrapRenderString("Peak Man from Peaks '87 (He can jump)", 96)}<br>
+        <div style="margin: auto; width: max-content;"><img src="img/players/peaks87/peakMan.png"></div><br>
+        ${wrapRenderString("All of them have been modified to have the same controls:", 96)}<br>
+        ${wrapRenderString("Left and Right arrow keys to move, Z to use their action and X to swap between characters.", 96)}<br>
+        ${wrapRenderString("(Wow. condensing everything down into just movement, an action and swapping? What is this, Balan Wonderworld?)", 114, "smaller")}<br>`,
+        "links": [],
+        "image": ""
+    },
+    {
+        "body": `
+        <h3>${renderString("Blog Update Thing 24/08/2026", "default2x")}</h3>
         ${wrapRenderString("I partially rewrote my website.", 96)}<br>
         ${wrapRenderString("Long story short, I can now just add a little post thing to the data to easily add a new segment to this site.", 96)}<br>
         <img src="img/blog/1/source.PNG"><br><br>
@@ -169,8 +187,3 @@ function renderPosts(){
 renderPosts()
 
 document.querySelector(".spashText").innerHTML = wrapRenderString(spashes[Math.floor(Math.random()*spashes.length)], 96)
-
-let d = new Date()
-if (d.getMonth() + 1 == 8 && d.getDate() == 9){
-    document.querySelector(".spashText").innerHTML = renderString("Happy birthday to me!")
-}
