@@ -27,6 +27,23 @@ let posts = [
         "image": ""
     },
     {
+        "body": `<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+        ${renderString("Demo Now Updated to v0.6.1!", "default2x")}<br>
+        ${renderString("Replay Autosaving!", "default")}
+        ${renderString("Music and Sounds!", "default")}
+        ${renderString("Level Previews!", "default")}
+        ${renderString("New main menu!", "default")}
+        ${renderString("Settings!", "default")}
+        ${renderString("Stats!", "default")}<br>
+        ${renderString("+ Editor Rework!", "default")}`,
+        "links": [
+            "https://www.newgrounds.com/portal/view/1041619",
+            "https://waspventman.itch.io/slidegame-demo",
+            "https://store.steampowered.com/app/4711930/Slidegame"
+        ],
+        "image": "img/promo/slidegame.png"
+    },
+    {
         "body": `
         <h3>${renderString("Blog Update Thing 27/08/2026", "default2x")}</h3>
         ${wrapRenderString("I decided to add more to my site, it's not at all useful, but it looks cool.", 96)}<br>
