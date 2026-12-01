@@ -27,6 +27,35 @@ let posts = [
         "image": ""
     },
     {
+        "body": `
+        <h3>${renderString("Holy shit, it finally happened", "default2x")}</h3>
+        ${wrapRenderString("After two and a half years and 15 games, I finally have a frontpaged game!", 96)}<br>
+        <div style="margin: auto; width: max-content;"><img src="img/blog/frontPage/frontPage.png"></div><br>
+        ${wrapRenderString("Yippee :D", 96)}<br>
+        ${wrapRenderString("Now I just need to become self centred and act like I'm above everyone else!", 96)}<br>
+        ${wrapRenderString("Jokes aside, thank you to everyone who's played my games over the years, given feedback and helped me improve, it means the world to me <3", 96)}<br>`,
+        "links": [],
+        "image": ""
+    },
+    {
+        "body": "",
+        "links": [
+            "https://github.com/WaspVentMan/master-baiter",
+            "https://www.newgrounds.com/portal/view/1065259"
+        ],
+        "image": "img/promo/smackmymeataround.png"
+    },
+    {
+        "body": `
+        <h3>${renderString("Blog Update Thing 01/12/2026", "default2x")}</h3>
+        ${wrapRenderString("I will be honest, I forgot I had this.", 96)}<br>
+        ${wrapRenderString("Progress on slidegame has been going well, but I needed a break, so I made Smack My Meat Around.", 96)}<br>
+        ${wrapRenderString("Maybe I should make smaller games more often, maybe it'll help reduce burnout a bit.", 96)}<br>
+        ${wrapRenderString("I can't let myself burn out again, I don't want to hit 2k hours in Factorio.", 96)}<br>`,
+        "links": [],
+        "image": ""
+    },
+    {
         "body": `<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
         ${renderString("Demo Now Updated to v0.6.1!", "default2x")}<br>
         ${renderString("Replay Autosaving!", "default")}
