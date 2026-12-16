@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WK:ME</title>
+</head>
+<body>
+    <h1>White Knuckle Mixed Endless</h1>
+    <h3>What does this do?</h3>
+    <p>This generates a command for an "endless" run that costantly changes region seamlessly, no mods needed!</p>
+    <p>Simply paste the command you get into the game and you'll be on a fancy "endless" run!</p>
+    <p>It isn't actually endless, but if you want it to feel endless just crank the room count up to like 1000</p><br>
+    <h3>Regions Implemented:</h3>
+    <p>Silos, Sink, Pipeworks (+Organism), Disposal Chute, Habitation (Shaft, Pier, Lost Pier & Delta Labs), Body Cavity, Rotten Duct & Abyss</p><br>
+    <h3>To Be Added:</h3>
+    <p>Ladder, Nest & Core</p>
+    <p>Trinket & Binding assignment</p>
+    <p>Mode Selection</p><br>
+    <h3>Reccomended Settings</h3>
+    <p>Room Count: 1000</p>
+    <p>Region Transition Chance: 35%</p>
+    <h2>Starting Room:</h2>
+    <select class="startingRoom">
+        <option selected="selected" value="m1_intro_01">m1_intro_01</option>
+        <option value="transition_silo_to_pipeworks_01">transition_silo_to_pipeworks_01</option>
+        <option value="m3_habitation_endless_start">m3_habitation_endless_start</option>
+        <option value="s3_rottenduct_endless_start">s3_rottenduct_endless_start</option>
+        <!-- <option value="m4_abyss_endless_start_01">m4_abyss_endless_start_01</option> Can't use, resets loaded levels to endless abyss -->
+        <!-- <option value="m5_nest_endless_start">m5_nest_endless_start</option> -->
+        <!-- <option value="m6_core_endless_start_01">m6_core_endless_start_01</option> -->
+    </select><br>
+
+    <h2>Room Count</h2>
+    <input class="roomCount" type="number" min="10" value="35"><br>
+
+    <h2>Region Transition Chance (Per Room)</h2>
+    <input class="transChance" type="range" step="5" min="0" max="100" value="25" onmousemove="document.querySelector('.transChanceDisp').textContent = this.value + '%'"><i class="transChanceDisp"></i><br>
+
+    <h2>Debug (Noclip, Godmode & Fullbright)</h2>
+    <input class="debug" type="checkbox"><br><br><br>
+
+    <button onclick="
+    document.querySelector('.consoleCommand').textContent = mixedArea(
+        parseInt(document.querySelector('.roomCount').value),
+        parseInt(document.querySelector('.transChance').value),
+        document.querySelector('.startingRoom').value,
+        document.querySelector('.debug').checked
+    )
+    ">Generate Mixed Endless</button>
+    <button onclick="navigator.clipboard.writeText(document.querySelector('.consoleCommand').textContent)">Copy Command To Clipboard</button>
+    <div class="consoleCommand" style="height: 128px; overflow-y: scroll;"></div>
+    <p>Inset link to source code here when I eventually open source this lol</p>
+    <p>Jacob Taylor 2026</p>
+    <p>White Knuckle by Dark Machine Games</p>
+    <script src="utils.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
