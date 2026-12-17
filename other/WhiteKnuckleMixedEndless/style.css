@@ -1,0 +1,8 @@
+.mapBlock {
+    width: 64px;
+    height: 32px;
+    margin: 4px;
+    border: 1px solid black;
+    text-align: center;
+    line-height: 32px;
+}

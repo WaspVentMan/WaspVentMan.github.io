@@ -4,41 +4,81 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WK:ME</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <h1>White Knuckle Mixed Endless</h1>
     <h3>What does this do?</h3>
-    <p>This generates a command for an "endless" run that costantly changes region seamlessly, no mods needed!</p>
+    <p>This generates a command for an "endless" run that can go through any region, no mods needed!</p>
     <p>Simply paste the command you get into the game and you'll be on a fancy "endless" run!</p>
-    <p>It isn't actually endless, but if you want it to feel endless just crank the room count up to like 1000</p><br>
-    <h3>Regions Implemented:</h3>
-    <p>Silos, Sink, Pipeworks (+Organism), Disposal Chute, Habitation (Shaft, Pier, Lost Pier & Delta Labs), Body Cavity, Rotten Duct & Abyss</p><br>
-    <h3>To Be Added:</h3>
-    <p>Ladder, Nest & Core</p>
-    <p>Trinket & Binding assignment</p>
-    <p>Mode Selection</p><br>
-    <h3>Reccomended Settings</h3>
-    <p>Room Count: 1000</p>
-    <p>Region Transition Chance: 35%</p>
-    <h2>Starting Room:</h2>
-    <select class="startingRoom">
-        <option selected="selected" value="m1_intro_01">m1_intro_01</option>
-        <option value="transition_silo_to_pipeworks_01">transition_silo_to_pipeworks_01</option>
-        <option value="m3_habitation_endless_start">m3_habitation_endless_start</option>
-        <option value="s3_rottenduct_endless_start">s3_rottenduct_endless_start</option>
-        <!-- <option value="m4_abyss_endless_start_01">m4_abyss_endless_start_01</option> Can't use, resets loaded levels to endless abyss -->
-        <!-- <option value="m5_nest_endless_start">m5_nest_endless_start</option> -->
-        <!-- <option value="m6_core_endless_start_01">m6_core_endless_start_01</option> -->
-    </select><br>
+    <p>Check the map at the bottom of the page to see what can lead where</p>
 
-    <h2>Room Count</h2>
-    <input class="roomCount" type="number" min="10" value="35"><br>
+    <div style="width: max-content;">
+        <div style="display: flex;">
+            <div style="padding: 8px;">
+                <h2 style="margin: 0%;">Trinkets</h2>
+                <input onclick="perkCheck()" class="item_trinket_beta" type="checkbox"><i>The Beta</i><br>
+                <input onclick="perkCheck()" class="item_trinket_calmingbuddy" type="checkbox"><i>Calming Buddy</i><br>
+                <input onclick="perkCheck()" class="item_trinket_carabiner" type="checkbox"><i>Carabiner</i><br>
+                <input onclick="perkCheck()" class="item_trinket_chalk" type="checkbox"><i>Chalk</i><br>
+                <input onclick="perkCheck()" class="item_trinket_climbingshoes" type="checkbox"><i>Climbing Shoes</i><br>
+                <input onclick="perkCheck()" class="item_trinket_employeeid" type="checkbox"><i>Employee ID</i><br>
+                <input onclick="perkCheck()" class="item_trinket_nugget" type="checkbox"><i>Gold Nugget</i><br>
+                <input onclick="perkCheck()" class="item_trinket_massdamper" type="checkbox"><i>Mass Damper</i><br>
+                <input onclick="perkCheck()" class="item_trinket_moonrock" type="checkbox"><i>Vial of "Moon Rocks"</i><br>
+                <input onclick="perkCheck()" class="item_trinket_photoofhome" type="checkbox"><i>Yearning Photo</i><br>
+                <input onclick="perkCheck()" class="item_trinket_pouch" type="checkbox"><i>Extra Pouch</i><br>
+                <input onclick="perkCheck()" class="perk_upgrade_bag_sizeup" type="checkbox"><i>Larger Pack</i><br>
+                <input onclick="perkCheck()" class="item_trinket_headlamp" type="checkbox"><i>Head Lamp</i><br>
+                <input onclick="perkCheck()" class="item_trinket_helmet" type="checkbox"><i>Helmet</i><br>
+                <input onclick="perkCheck()" class="item_trinket_pulsepump" type="checkbox"><i>Pulse Pump</i><br>
+            </div>
 
-    <h2>Region Transition Chance (Per Room)</h2>
-    <input class="transChance" type="range" step="5" min="0" max="100" value="25" onmousemove="document.querySelector('.transChanceDisp').textContent = this.value + '%'"><i class="transChanceDisp"></i><br>
+            <div>
+                <div style="padding: 8px;">
+                    <h2 style="margin: 0%;">Bindings</h2>
+                    <input onclick="perkCheck()" class="perk_binding_hunted" type="checkbox"><i>Hunted</i><br>
+                    <input onclick="perkCheck()" class="perk_binding_highgravity" type="checkbox"><i>High Gravity</i><br>
+                    <input onclick="perkCheck()" class="perk_binding_halfinventory" type="checkbox"><i>Half Inventory</i><br>
+                    <input onclick="perkCheck()" class="perk_binding_pitonsandbeans" type="checkbox"><i>Pitons and Beans</i><br>
+                    <input onclick="perkCheck()" class="perk_binding_noshops" type="checkbox"><i>No Shops</i><br>
+                    <input onclick="perkCheck()" class="perk_binding_noperks" type="checkbox"><i>No Perks</i><br>
+                    <input onclick="perkCheck()" class="perk_binding_survival" type="checkbox"><i>Survival Mode</i><br>
+                    <input onclick="perkCheck()" class="perk_binding_weakarms" type="checkbox"><i>Weakened Arms</i><br>
+                    <input onclick="perkCheck()" class="perk_binding_roachmode" type="checkbox"><i>Roach Mode</i><br>
+                </div>
 
-    <h2>Debug (Noclip, Godmode & Fullbright)</h2>
-    <input class="debug" type="checkbox"><br><br><br>
+                <div style="padding: 8px;">
+                    <h2 style="margin: 0%;">Settings</h2>
+                    <input class="hardmode" type="checkbox"><i>Hard Mode</i><br>
+                    <input class="ironknuckle" type="checkbox"><i>Iron Knuckle</i><br>
+                    <input class="unlimited" type="checkbox"><i>Unlimited</i><br>
+                </div>
+            </div>
+        </div>
+        <div class="trinketLimit" style="width: 100%; text-align: center;"><b>0/1</b></div>
+        <p>Start in 
+        <select class="startingRoom">
+            <option selected="selected" value="m1_intro_01">Campaign Silos Start</option>
+            <option value="m1_intro_01_endless">Endless Silos Start</option>
+            <option value="s1_tangledsink_intro_01">Campaign Sink Start</option>
+            <option value="campaign_interlude_silo_to_pipeworks_01">Campaign Pipeworks Start</option>
+            <option value="transition_silo_to_pipeworks_01">Endless Pipeworks Start</option>
+            <option value="m3_habitation_shaft_intro">Campaign Habitiation Start</option>
+            <option value="m3_habitation_endless_start">Endless Habitation Start</option>
+            <option value="s3_rottenduct_endless_start_01">Endless Rotten Duct Start</option>
+            <option value="m3_habitation_lab_ending">Campaign Abyss Start</option>
+            <option disabled value="m4_abyss_endless_start_01">Endless Abyss Start</option> <!-- Can't use, forces normal endless abyss -->
+            <option value="campaign_interlude_abyss_to_nest_01_safearea">Campaign Nest Start</option>
+            <option value="m5_nest_endless_start">Endless Nest Start</option>
+            <option value="campaign_interlude_nest_to_core_01_safearea">Campaign Core Start</option>
+            <option value="m6_core_endless_start_01">Endless Core Start</option>
+        </select></p>
+        <p><input class="transChance" type="number" min="1" max="100" value="75">% Region Transition Chance (Per Room)</p>
+        <p>Generate <input class="roomCount" type="number" min="10" value="500"> Rooms</p>
+        <p>Debug (Noclip, Godmode & Fullbright)<input class="debug" type="checkbox"></p>
+    </div>
 
     <button onclick="
     document.querySelector('.consoleCommand').textContent = mixedArea(
@@ -49,8 +89,15 @@
     )
     ">Generate Mixed Endless</button>
     <button onclick="navigator.clipboard.writeText(document.querySelector('.consoleCommand').textContent)">Copy Command To Clipboard</button>
-    <div class="consoleCommand" style="height: 128px; overflow-y: scroll;"></div>
-    <p>Inset link to source code here when I eventually open source this lol</p>
+    <h3>Warning: Do not take shortcuts, they will break things</h3>
+    <div class="consoleCommand" style="height: 128px; overflow-y: scroll;"></div><br>
+
+    <div>
+        <h1 style="margin: 0%;">Route Map</h1>
+        <img src="map.png" alt="">
+    </div>
+
+    <p><a href="https://github.com/WaspVentMan/WKMixedEndless">Source Code</a></p>
     <p>Jacob Taylor 2026</p>
     <p>White Knuckle by Dark Machine Games</p>
     <script src="utils.js"></script>
