@@ -45,6 +45,7 @@ function perkCheck(){
 }
 
 function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=false){
+    document.querySelector(".commandSuccess").textContent = "Working..."
     let equippedPerksBindings = perkCheck()
 
     if (equippedPerksBindings.trinketCount > equippedPerksBindings.bindingCount+1){
@@ -59,6 +60,7 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
         "transition_habitation_to_silo",
         "transition_habitation_to_rottenduct_01",
         "transition_habitation_to_abyss_01",
+        "m3_habitation_endless_breakroom_01",
         // "campaign_interlude_abyss_to_nest_01_prison" // Can break D.Labs lobby + forces entirety of campaign I.Labs
     ]
 
@@ -87,6 +89,30 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
     let region = {
         "silos": {
             "tiles": [
+                "m1_silos_storage_01",
+                "m1_silos_storage_02",
+                "m1_silos_storage_03",
+                "m1_silos_storage_04",
+                "m1_silos_storage_05",
+                "m1_silos_storage_06",
+                "m1_silos_storage_07",
+                "m1_silos_storage_08",
+                "m1_silos_storage_09",
+                "m1_silos_storage_10",
+                "m1_silos_storage_11",
+                "m1_silos_storage_12",
+                "m1_silos_storage_13",
+                "m1_silos_storage_14",
+                "m1_silos_storage_15",
+                "m1_silos_storage_16",
+                "m1_silos_storage_17",
+                "m1_silos_storage_19",
+                "m1_silos_storage_20",
+                "m1_silos_storage_21",
+                "m1_silos_storage_23",
+                "m1_silos_storage_24",
+                "m1_silos_storage_26",
+                "m1_silos_storage_30",
                 "m1_silos_air_01",
                 "m1_silos_air_02",
                 "m1_silos_air_03",
@@ -116,9 +142,20 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
                 "m1_silos_broken_13",
                 "m1_silos_broken_14",
                 "m1_silos_broken_15",
+                "m1_silos_cold_01",
+                "m1_silos_cold_02",
+                "m1_silos_cold_03",
+                "m1_silos_cold_04",
+                "m1_silos_cold_05",
+                "m1_silos_cold_06",
+                "m1_silos_cold_07",
+                "m1_silos_cold_08",
+                "m1_silos_cold_09",
+                "m1_silos_cold_10",
                 "m1_silos_construct_01",
                 "m1_silos_construct_02",
                 "m1_silos_construct_03",
+                "m1_silos_construct_05",
                 "m1_silos_safearea_01",
                 "m1_silos_safearea_endless_01",
             ],
@@ -182,9 +219,11 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
                 "m2_pipeworks_organism_entry_01",
                 "transition_pipeworks_to_silo",
                 "transition_pipeworks_to_habitation",
-                "campaign_interlude_pipeworks_to_habitation_01",
-                "campaign_interlude_pipeworks_to_habitation_02",
-                "campaign_interlude_pipeworks_to_habitation_03",
+                [
+                    "campaign_interlude_pipeworks_to_habitation_01",
+                    "campaign_interlude_pipeworks_to_habitation_02",
+                    "campaign_interlude_pipeworks_to_habitation_03",
+                ],
                 "transition_pipeworks_to_rottenduct_01",
             ]
         }, // COMPLETE
@@ -212,6 +251,7 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
             ],
             "transitions": [
                 "s2_garbagechute_end_01",
+                "s2_garbagechute_end_01_old",
             ]
         }, // COMPLETE
         "hab_shaft": {
@@ -335,6 +375,7 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
             ],
             "transitions": [
                 "m5_nest_infested_endless_end_01",
+                "m5_nest_transition_infested_to_trough_01"
             ]
         },
         "nest_hotzone": {
@@ -346,6 +387,7 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
             ],
             "transitions": [
                 "m5_nest_hotzone_endless_end_01",
+                "m5_nest_transition_hotzone_to_trough_01",
             ]
         },
         "nest_trough": {
@@ -399,6 +441,7 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
         "silos": "silos",
         "m1_intro_01": "silos",
         "m1_intro_01_endless": "silos",
+        "m1_silos_cold_intro_01": "silos",
         "transition_sink_to_silo": "silos",
         "transition_pipeworks_to_silo": "silos",
         "transition_habitation_to_silo": "silos",
@@ -438,6 +481,7 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
         // Hab Shaft
         "hab_shaft": "hab_shaft",
         "s2_garbagechute_end_01": ["campaign_interlude_chute_to_habitation"],
+        "s2_garbagechute_end_01_old": ["campaign_interlude_chute_to_habitation"],
         "campaign_interlude_chute_to_habitation": "hab_shaft",
         "m3_habitation_shaft_intro": "hab_shaft",
         "transition_pipeworks_to_habitation": verticalVent,
@@ -469,6 +513,7 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
         // Hab Labs
         "hab_labs": "hab_labs",
         "m3_habitation_lab_lobby": "hab_labs",
+        "m3_habitation_endless_breakroom_01": verticalVent,
 
         // Rotten Duct
         "rottenduct": "rottenduct",
@@ -504,9 +549,11 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
         "nest_infested": "nest_infested",
         "m5_nest_infested_endless_start_01": "nest_infested",
         "m5_nest_infested_endless_end_01": hexHorizontalVent,
+        "m5_nest_transition_infested_to_trough_01": ["m5_nest_trough_entrance_01"],
         "nest_hotzone": "nest_hotzone",
         "m5_nest_hotzone_endless_start_01": "nest_hotzone",
         "m5_nest_hotzone_endless_end_01": hexHorizontalVent,
+        "m5_nest_transition_hotzone_to_trough_01": ["m5_nest_trough_entrance_01"],
         "nest_trough": "nest_trough",
         "m5_nest_trough_entrance_01": "nest_trough",
         "m5_nest_trough_endless_start_01": "nest_trough",
@@ -572,6 +619,9 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
     
     let start = "loadlevels "
     let level = startingRoom
+    let lastTransition = ""
+
+    let path = []
 
     let lastIsTransition = true
 
@@ -582,7 +632,6 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
     start += startingRoom
 
     transChance = (100-transChance)/100
-    console.log(transChance)
 
     for (let x = 0; x < levels; x++){
         let regions = Object.keys(region)
@@ -591,6 +640,14 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
             for (let y = 0; y < regions.length; y++){
                 if (region[regions[y]].tiles.includes(level)){
                     level = regions[y]
+                
+                    if (path.length == 0){
+                        path.push([regions[y], 1])
+                    } else if (path[path.length-1][0] != regions[y]){
+                        path.push([regions[y], 1])
+                    } else {
+                        path[path.length-1][1]++
+                    }
                 }
             }
             if (connections[level] == undefined){
@@ -607,7 +664,13 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
                 lastIsTransition = true
             } else if (Math.random() > transChance && !lastIsTransition){
                 newLevel = randomListItem(region[connections[newLevel]].transitions)
+
+                if (typeof newLevel == "object"){
+                    newLevel = randomListItem(newLevel)
+                }
+
                 lastIsTransition = true
+                lastTransition = newLevel
             } else {
                 newLevel = randomListItem(region[connections[newLevel]].tiles)
                 lastIsTransition = false
@@ -635,6 +698,18 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
         start += "; deathgoo-goaway"
     }
 
+    document.querySelector(".output").style.display = "block"
+
+    document.querySelector(".spoiler").style.display = "block"
+    document.querySelector(".spoiler2").style.display = "block"
+
+    document.querySelector(".commandSuccess").textContent = "Generated Successfully!"
+
+    document.querySelector('.path').innerHTML = ""
+    for (let x = 0; x < path.length; x++){
+        document.querySelector('.path').innerHTML += path[x][0] + " (x" + path[x][1] + ")<br>"
+    }
+    
     return start
 }
 

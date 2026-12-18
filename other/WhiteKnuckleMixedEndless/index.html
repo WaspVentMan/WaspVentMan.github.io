@@ -49,35 +49,58 @@
                     <input onclick="perkCheck()" class="perk_binding_roachmode" type="checkbox"><i>Roach Mode</i><br>
                 </div>
 
-                <div style="padding: 8px;">
+                <div style="padding: 8px; margin-top: -4px;">
                     <h2 style="margin: 0%;">Settings</h2>
                     <input class="hardmode" type="checkbox"><i>Hard Mode</i><br>
                     <input class="ironknuckle" type="checkbox"><i>Iron Knuckle</i><br>
                     <input class="unlimited" type="checkbox"><i>Unlimited</i><br>
+                    <input class="debug" type="checkbox"><i>Cheat</i><br>
                 </div>
             </div>
         </div>
         <div class="trinketLimit" style="width: 100%; text-align: center;"><b>0/1</b></div>
         <p>Start in 
         <select class="startingRoom">
-            <option selected="selected" value="m1_intro_01">Campaign Silos Start</option>
-            <option value="m1_intro_01_endless">Endless Silos Start</option>
-            <option value="s1_tangledsink_intro_01">Campaign Sink Start</option>
-            <option value="campaign_interlude_silo_to_pipeworks_01">Campaign Pipeworks Start</option>
-            <option value="transition_silo_to_pipeworks_01">Endless Pipeworks Start</option>
-            <option value="m3_habitation_shaft_intro">Campaign Habitiation Start</option>
-            <option value="m3_habitation_endless_start">Endless Habitation Start</option>
-            <option value="s3_rottenduct_endless_start_01">Endless Rotten Duct Start</option>
-            <option value="m3_habitation_lab_ending">Campaign Abyss Start</option>
-            <option disabled value="m4_abyss_endless_start_01">Endless Abyss Start</option> <!-- Can't use, forces normal endless abyss -->
-            <option value="campaign_interlude_abyss_to_nest_01_safearea">Campaign Nest Start</option>
-            <option value="m5_nest_endless_start">Endless Nest Start</option>
-            <option value="campaign_interlude_nest_to_core_01_safearea">Campaign Core Start</option>
-            <option value="m6_core_endless_start_01">Endless Core Start</option>
+            <optgroup label="Silos">
+                <option selected="selected" value="m1_intro_01">Silos</option>
+                <option selected="selected" value="m1_silos_cold_intro_01">Silos Cold Storage</option>
+                <option value="m1_intro_01_endless">Endless Silos</option>
+            </optgroup>
+            <optgroup label="Tangled Sink">
+                <option value="s1_tangledsink_intro_01">Tangled Sink</option>
+            </optgroup>
+            <optgroup label="Pipeworks">
+                <option value="campaign_interlude_silo_to_pipeworks_01">Pipeworks</option>
+                <option value="transition_silo_to_pipeworks_01">Endless Pipeworks</option>
+            </optgroup>
+            <optgroup label="Habitation">
+                <option value="m3_habitation_shaft_intro">Habitiation</option>
+                <option value="m3_habitation_endless_start">Endless Habitation</option>
+            </optgroup>
+            <optgroup label="Rotten Duct">
+                <option value="s3_rottenduct_endless_start_01">Endless Rotten Duct</option>
+            </optgroup>
+            <optgroup label="Abyss">
+                <option value="m3_habitation_lab_ending">Abyss</option>
+                <option disabled value="m4_abyss_endless_start_01"><del>Endless Abyss</del></option> <!-- Can't use, forces normal endless abyss -->
+            </optgroup>
+            <optgroup label="Nest">
+                <option value="campaign_interlude_abyss_to_nest_01_safearea">Nest</option>
+                <option value="m5_nest_endless_start">Endless Nest</option>
+            </optgroup>
+            <optgroup label="Core">
+                <option value="campaign_interlude_nest_to_core_01_safearea">Core</option>
+                <option value="m6_core_endless_start_01">Endless Core</option>
+            </optgroup>
+            <optgroup label="Chimney">
+                <option disabled value="">Chimney</option>
+            </optgroup>
+            <optgroup label="Ladder">
+                <option disabled value="">Ladder</option>
+            </optgroup>
         </select></p>
         <p><input class="transChance" type="number" min="1" max="100" value="75">% Region Transition Chance (Per Room)</p>
         <p>Generate <input class="roomCount" type="number" min="10" value="500"> Rooms</p>
-        <p>Debug (Noclip, Godmode & Fullbright)<input class="debug" type="checkbox"></p>
     </div>
 
     <button onclick="
@@ -89,11 +112,17 @@
     )
     ">Generate Mixed Endless</button>
     <button onclick="navigator.clipboard.writeText(document.querySelector('.consoleCommand').textContent)">Copy Command To Clipboard</button>
-    <h3>Warning: Do not take shortcuts, they will break things</h3>
-    <div class="consoleCommand" style="height: 128px; overflow-y: scroll;"></div><br>
+    <div class="output" style="display: none;">
+        <p class="commandSuccess"></p>
+        <h3>Warning: Do not take shortcuts, they will break things</h3>
+        <div class="consoleCommand" style="height: 128px; overflow-y: scroll;"></div>
+        <div class="spoiler" style="height: 128px; background-color: black; margin-top: -128px; line-height: 128px; color: white; text-align: center; width: calc(100% - 16px); position: absolute; z-index: 100;" onclick="this.style.display = 'none'">CLICK TO REVEAL LEVEL ORDER</div><br>
+        <div class="path" style="height: 128px; overflow-y: scroll;"></div>
+        <div class="spoiler2" style="height: 128px; background-color: black; margin-top: -128px; line-height: 128px; color: white; text-align: center; width: calc(100% - 16px); position: absolute; z-index: 100;" onclick="this.style.display = 'none'">CLICK TO REVEAL REGION ORDER</div>
+    </div>
 
-    <div>
-        <h1 style="margin: 0%;">Route Map</h1>
+    <div style="margin-top: 16px;">
+        <h1 style="margin: 0%;">Map of all possible Routes</h1>
         <img src="map.png" alt="">
     </div>
 
