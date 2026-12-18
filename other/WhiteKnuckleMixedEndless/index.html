@@ -15,7 +15,7 @@
     <p>Check the map at the bottom of the page to see what can lead where</p>
 
     <div style="width: max-content;">
-        <div style="display: flex;">
+        <div class="trinketsBindings" style="display: flex;">
             <div style="padding: 8px;">
                 <h2 style="margin: 0%;">Trinkets</h2>
                 <input onclick="perkCheck()" class="item_trinket_beta" type="checkbox"><i>The Beta</i><br>
@@ -60,7 +60,7 @@
         </div>
         <div class="trinketLimit" style="width: 100%; text-align: center;"><b>0/1</b></div>
         <p>Start in 
-        <select class="startingRoom">
+        <select class="startingRoom" onclick="perkCheck()">
             <optgroup label="Silos">
                 <option selected="selected" value="m1_intro_01">Silos</option>
                 <option selected="selected" value="m1_silos_cold_intro_01">Silos Cold Storage</option>
@@ -93,13 +93,13 @@
                 <option value="m6_core_endless_start_01">Endless Core</option>
             </optgroup>
             <optgroup label="Chimney">
-                <option disabled value="">Chimney</option>
+                <option value="mx_chimney_start_01">Chimney</option>
             </optgroup>
             <optgroup label="Ladder">
-                <option disabled value="">Ladder</option>
+                <option value="m3_habitation_ladderwarp_intro">Ladder</option>
             </optgroup>
         </select></p>
-        <p><input class="transChance" type="number" min="1" max="100" value="75">% Region Transition Chance (Per Room)</p>
+        <p><input class="transChance" type="number" min="0" max="100" value="75">% Region Transition Chance (Per Room)</p>
         <p>Generate <input class="roomCount" type="number" min="10" value="500"> Rooms</p>
     </div>
 

@@ -34,11 +34,22 @@ function perkCheck(){
 
     let percentage = (equippedPerksBindings.trinketCount/(equippedPerksBindings.bindingCount+1))*100
 
-    document.querySelector(".trinketLimit").children[0].textContent = equippedPerksBindings.trinketCount + "/" + (equippedPerksBindings.bindingCount+1)
-    document.querySelector(".trinketLimit").style.background = `linear-gradient(90deg,rgba(111, 111, 111, 1) ${percentage}%, rgba(211, 211, 211, 1) ${percentage}%)`
+    if (document.querySelector('.startingRoom').value == "m3_habitation_ladderwarp_intro"){
+        document.querySelector(".trinketsBindings").style.opacity = "25%"
+        document.querySelector(".trinketsBindings").style.pointerEvents = "none"
 
-    if (percentage > 100){
+        document.querySelector(".trinketLimit").children[0].textContent = "LA..D DER. ER. DDER"
         document.querySelector(".trinketLimit").style.background = `rgba(211, 11, 11, 1)`
+    } else {
+        document.querySelector(".trinketsBindings").style.opacity = "100%"
+        document.querySelector(".trinketsBindings").style.pointerEvents = "all"
+
+        document.querySelector(".trinketLimit").children[0].textContent = equippedPerksBindings.trinketCount + "/" + (equippedPerksBindings.bindingCount+1)
+        document.querySelector(".trinketLimit").style.background = `linear-gradient(90deg,rgba(111, 111, 111, 1) ${percentage}%, rgba(211, 211, 211, 1) ${percentage}%)`
+
+        if (percentage > 100){
+            document.querySelector(".trinketLimit").style.background = `rgba(211, 11, 11, 1)`
+        }
     }
 
     return equippedPerksBindings
@@ -433,7 +444,75 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
                 "transition_core_to_nest_01",
                 "m6_core_outro_start_01",
             ]
-        }
+        },
+        "chimney_frigid": {
+            "tiles": [
+                "mx_chimney_frigid_01",
+                "mx_chimney_frigid_02",
+                "mx_chimney_frigid_03",
+                "mx_chimney_frigid_04",
+                "mx_chimney_frigid_05",
+                "mx_chimney_crystal_01",
+                "mx_chimney_crystal_02",
+                "mx_chimney_crystal_03",
+                "mx_chimney_glacial_01",
+                "mx_chimney_glacial_02",
+                "mx_chimney_glacial_03",
+                "mx_chimney_gift_01",
+                "mx_chimney_gift_02",
+                "mx_chimney_looproom_01",
+            ],
+            "transitions": ["mx_chimney_interlude_01"]
+        },
+        "chimney_icebox": {
+            "tiles": [
+                "mx_chimney_icebox_01",
+                "mx_chimney_icebox_02",
+                "mx_chimney_icebox_03",
+            ],
+            "transitions": ["mx_chimney_transition_icebox_to_spire_01"]
+        },
+        "chimney_spire": {
+            "tiles": [
+                "mx_chimney_spire_01",
+                "mx_chimney_spire_02",
+                "mx_chimney_spire_03",
+            ],
+            "transitions": ["mx_chimney_transition_spire_to_shelf_01"]
+        },
+        "chimney_shelf": {
+            "tiles": [
+                "mx_chimney_shelf_01",
+                "mx_chimney_shelf_02",
+                "mx_chimney_shelf_03",
+            ],
+            "transitions": ["mx_chimney_transition_shelf_to_frigid_01"]
+        },
+        "ladder": {
+            "tiles": [
+                "m3_habitation_ladderwarp_clean_01",
+                "m3_habitation_ladderwarp_500m_01",
+                "m3_habitation_ladderwarp_decrepit_01",
+                "m3_habitation_ladderwarp_decrepit_02",
+                "m3_habitation_ladderwarp_decrepit_03",
+                "m3_habitation_ladderwarp_1000m_01",
+                "m3_habitation_ladderwarp_corrupted_01",
+                "m3_habitation_ladderwarp_corrupted_02",
+                "m3_habitation_ladderwarp_corrupted_03",
+            ],
+            "transitions": ["m3_habitation_ladderwarp_1500m_01"]
+        },
+        "ladder_void": {
+            "tiles": [
+                "m3_habitation_ladderwarp_void_01",
+                "m3_habitation_ladderwarp_void_02",
+                "m3_habitation_ladderwarp_void_03",
+                "m3_habitation_ladderwarp_void_04",
+                "m3_habitation_ladderwarp_void_05",
+                "m3_habitation_ladderwarp_void_06",
+            ],
+            "transitions": ["m3_habitation_ladderwarp_loop"]
+        },
     }
 
     let connections = {
@@ -582,6 +661,28 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
         "m6_core_stress_p1_01": "core",
         "m6_core_stress_p1_02": "core",
         "m6_core_outro_start_01": verticalVent,
+
+        // Chimney
+        "chimney_frigid": "chimney_frigid",
+        "mx_chimney_start_01": "chimney_frigid",
+        "mx_chimney_transition_shelf_to_frigid_01": "chimney_frigid",
+
+        "chimney_icebox": "chimney_icebox",
+        "mx_chimney_interlude_01": "chimney_icebox",
+
+        "chimney_spire": "chimney_spire",
+        "mx_chimney_transition_icebox_to_spire_01": "chimney_spire",
+
+        "chimney_shelf": "chimney_shelf",
+        "mx_chimney_transition_spire_to_shelf_01": "chimney_shelf",
+
+        // Ladder
+        "ladder": "ladder",
+        "m3_habitation_ladderwarp_intro": "ladder",
+        "m3_habitation_ladderwarp_loop": "ladder",
+
+        "ladder_void": "ladder_void",
+        "m3_habitation_ladderwarp_1500m_01": "ladder_void",
     }
 
     let trinketBinding = {
@@ -684,18 +785,20 @@ function mixedArea(levels=10, transChance=25, startingRoom="m1_intro_01", debug=
         level = newLevel
     }
 
-    if (equippedPerksBindings.perk.length != 0){
-        start += ("; addperk " + equippedPerksBindings.perk.join(" "))
-    }
+    if (startingRoom != "m3_habitation_ladderwarp_intro"){
+        if (equippedPerksBindings.perk.length != 0){
+            start += ("; addperk " + equippedPerksBindings.perk.join(" "))
+        }
 
-    if (equippedPerksBindings.trinket.length != 0){
-        start += ("; spawnitem " + equippedPerksBindings.trinket.join(" "))
-    }
+        if (equippedPerksBindings.trinket.length != 0){
+            start += ("; spawnitem " + equippedPerksBindings.trinket.join(" "))
+        }
 
-    if (debug){start += "; noclip; godmode; fullbright"}
+        if (debug){start += "; noclip; godmode; fullbright"}
 
-    if (startingRoom == "m3_habitation_lab_ending"){
-        start += "; deathgoo-goaway"
+        if (startingRoom == "m3_habitation_lab_ending"){
+            start += "; deathgoo-goaway"
+        }
     }
 
     document.querySelector(".output").style.display = "block"
